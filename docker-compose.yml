@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  eth-tracker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: eth-transaction-tracker:latest
+    container_name: eth-tracker
+    environment:
+      - ETHERSCAN_API_KEY=${ETHERSCAN_API_KEY}
+      - ETHERSCAN_BASE_URL=${ETHERSCAN_BASE_URL:-https://api.etherscan.io/v2/api}
+      - MAX_CONCURRENT_REQUESTS=${MAX_CONCURRENT_REQUESTS:-5}
+      - MAX_REQUESTS_PER_SECOND=${MAX_REQUESTS_PER_SECOND:-5}
+      - MAX_RETRIES=${MAX_RETRIES:-3}
+      - RETRY_DELAY_MS=${RETRY_DELAY_MS:-1000}
+      - REQUEST_TIMEOUT_MS=${REQUEST_TIMEOUT_MS:-30000}
+      - OUTPUT_DIR=/app/output
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    volumes:
+      - ./output:/app/output
+      - ./logs:/app/logs
+    command: ["--help"]
